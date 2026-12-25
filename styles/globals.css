@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Onest Variable', system-ui, sans-serif;
+
+	--color-ink: #0a2f38;
+	--color-soft: #456269;
+	--color-line: #d3e2e5;
+	--color-mist: #f3f8f9;
+	--color-deep: #14505c;
+	--color-leaf: #0b7557;
+	--color-high: #bd3d26;
+	--color-low: #573cc4;
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+	}
+	body {
+		@apply bg-mist text-ink font-sans antialiased;
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+	button,
+	summary,
+	[role='button'] {
+		cursor: pointer;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-deep);
+		outline-offset: 2px;
+	}
+}
+
+@utility bg-field {
+	background: linear-gradient(170deg, #cde5fc 0%, #c3ebf2 46%, #bbf0da 100%);
+}
+
+@utility input {
+	@apply border-line h-12 w-full rounded-xl border bg-white px-4 text-base outline-offset-0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.follow {
+		transition:
+			cx 0.25s ease-out,
+			cy 0.25s ease-out,
+			left 0.25s ease-out;
+	}
+}
